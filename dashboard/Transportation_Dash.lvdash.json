@@ -1,0 +1,546 @@
+{
+"datasets": [
+{
+"name": "6cf29384",
+"displayName": "trips",
+"config": {
+"version": "1.1",
+"source": "samples.nyctaxi.trips",
+"dimensions": [
+{
+"expr": "source.*"
+},
+{
+"name": "hour_of_day",
+"expr": "HOUR(source.tpep_pickup_datetime)",
+"displayName": "Hour of Day"
+},
+{
+"name": "day_of_week",
+"expr": "DATE_FORMAT(source.tpep_pickup_datetime, 'EEEE')",
+"displayName": "Day of Week"
+},
+{
+"name": "is_weekend",
+"expr": "CASE WHEN `day_of_week` IN ('Saturday', 'Sunday') THEN 'Weekend' ELSE 'Weekday' END",
+"displayName": "Weekend"
+}
+],
+"measures": [
+{
+"name": "count",
+"expr": "COUNT(*)",
+"comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+"displayName": "Count"
+}
+]
+}
+}
+],
+"pages": [
+{
+"name": "f8bed5da",
+"displayName": "Dash",
+"layout": [
+{
+"widget": {
+"name": "b48f4ce8",
+"queries": [
+{
+"name": "main_query",
+"query": {
+"datasetName": "6cf29384",
+"fields": [
+{
+"name": "avg(trip_distance)",
+"expression": "AVG(`trip_distance`)"
+},
+{
+"name": "pickup_zip",
+"expression": "`pickup_zip`"
+}
+],
+"disaggregated": false,
+"orders": [
+{
+"direction": "DESC",
+"expression": "AVG(`trip_distance`)"
+}
+]
+}
+}
+],
+"spec": {
+"frame": {
+"showTitle": true,
+"title": {
+"fields": [],
+"value": "Avg Trip Distance by Pickup ZIP"
+}
+},
+"version": 3,
+"widgetType": "bar",
+"encodings": {
+"x": {
+"fieldName": "avg(trip_distance)",
+"axis": {
+"hideLabels": false,
+"labelAngle": 0
+},
+"displayName": "Avg Trip Dist",
+"scale": {
+"type": "quantitative"
+}
+},
+"y": {
+"fieldName": "pickup_zip",
+"axis": {
+"hideLabels": false,
+"hideTitle": false
+},
+"displayName": "Zip Code",
+"scale": {
+"categorySize": {
+"number": 7,
+"type": "number-of-categories"
+},
+"type": "categorical",
+"sort": {
+"by": "measure-reversed",
+"measure": {
+"fieldName": "avg(trip_distance)"
+}
+}
+}
+}
+},
+"data": {
+"queryName": "main_query"
+}
+}
+},
+"position": {
+"x": 0,
+"y": 2,
+"width": 6,
+"height": 6
+}
+},
+{
+"widget": {
+"name": "a1ad50f8",
+"queries": [
+{
+"name": "main_query",
+"query": {
+"datasetName": "6cf29384",
+"fields": [
+{
+"name": "is_weekend",
+"expression": "`is_weekend`"
+},
+{
+"name": "daily(tpep_pickup_datetime)",
+"expression": "DATE_TRUNC(\"DAY\", `tpep_pickup_datetime`)"
+},
+{
+"name": "measure(count)",
+"expression": "MEASURE(`count`)"
+}
+],
+"disaggregated": false
+}
+}
+],
+"spec": {
+"frame": {
+"showTitle": true,
+"showDescription": false,
+"headerAlignment": "left",
+"title": {
+"value": "Pickups Over Time",
+"fields": []
+}
+},
+"version": 3,
+"mark": {
+"lineShape": "smooth",
+"marker": {
+"shape": "circle"
+}
+},
+"widgetType": "line",
+"encodings": {
+"x": {
+"fieldName": "daily(tpep_pickup_datetime)",
+"scale": {
+"type": "temporal"
+}
+},
+"y": {
+"fieldName": "measure(count)",
+"scale": {
+"type": "quantitative"
+}
+},
+"color": {
+"fieldName": "is_weekend",
+"scale": {
+"type": "categorical"
+}
+}
+},
+"data": {
+"queryName": "main_query"
+}
+}
+},
+"position": {
+"x": 6,
+"y": 2,
+"width": 6,
+"height": 6
+}
+},
+{
+"widget": {
+"name": "f8aa2e04",
+"queries": [
+{
+"name": "main_query",
+"query": {
+"datasetName": "6cf29384",
+"fields": [
+{
+"name": "avg(fare_amount)",
+"expression": "AVG(`fare_amount`)"
+}
+],
+"disaggregated": false
+}
+}
+],
+"spec": {
+"frame": {
+"showTitle": true,
+"title": {
+"fields": [],
+"value": "Avg Fare per Trip"
+}
+},
+"version": 2,
+"widgetType": "counter",
+"encodings": {
+"value": {
+"fieldName": "avg(fare_amount)",
+"format": {
+"abbreviation": "none",
+"currencyCode": "USD",
+"decimalPlaces": {
+"places": 2,
+"type": "max"
+},
+"significantFigures": {
+"type": "all"
+},
+"type": "number-currency"
+},
+"style": {
+"fontFamily": "Times New Roman"
+}
+}
+},
+"data": {
+"queryName": "main_query"
+}
+}
+},
+"position": {
+"x": 0,
+"y": 8,
+"width": 6,
+"height": 4
+}
+},
+{
+"widget": {
+"name": "787c2bdd",
+"queries": [
+{
+"name": "main_query",
+"query": {
+"datasetName": "6cf29384",
+"fields": [
+{
+"name": "hour_of_day",
+"expression": "`hour_of_day`"
+},
+{
+"name": "measure(count)",
+"expression": "MEASURE(`count`)"
+}
+],
+"disaggregated": false
+}
+}
+],
+"spec": {
+"frame": {
+"showTitle": true,
+"title": {
+"fields": [],
+"value": "Pickups by Hour of Day"
+}
+},
+"version": 3,
+"widgetType": "bar",
+"encodings": {
+"x": {
+"fieldName": "hour_of_day",
+"scale": {
+"type": "categorical"
+}
+},
+"y": {
+"fieldName": "measure(count)",
+"scale": {
+"type": "quantitative"
+}
+}
+},
+"data": {
+"queryName": "main_query"
+}
+}
+},
+"position": {
+"x": 0,
+"y": 12,
+"width": 6,
+"height": 6
+}
+},
+{
+"widget": {
+"name": "ebc68881",
+"queries": [
+{
+"name": "main_query",
+"query": {
+"datasetName": "6cf29384",
+"fields": [
+{
+"name": "weekly(tpep_pickup_datetime)",
+"expression": "DATE_TRUNC(\"WEEK\", `tpep_pickup_datetime`)"
+},
+{
+"name": "count(pickup_zip)",
+"expression": "COUNT(`pickup_zip`)"
+}
+],
+"disaggregated": false
+}
+}
+],
+"spec": {
+"frame": {
+"showTitle": true,
+"title": {
+"value": "Weekly Pickups Trend",
+"fields": []
+}
+},
+"version": 3,
+"mark": {
+"lineShape": "smooth"
+},
+"widgetType": "line",
+"encodings": {
+"x": {
+"fieldName": "weekly(tpep_pickup_datetime)",
+"displayName": "Week Starting",
+"scale": {
+"type": "temporal"
+}
+},
+"y": {
+"fieldName": "count(pickup_zip)",
+"displayName": "Pickups",
+"scale": {
+"type": "quantitative"
+}
+},
+"label": {
+"show": false
+}
+},
+"data": {
+"queryName": "main_query"
+}
+}
+},
+"position": {
+"x": 0,
+"y": 18,
+"width": 12,
+"height": 6
+}
+},
+{
+"widget": {
+"name": "e020a6c8",
+"spec": {
+"widgetType": "text",
+"version": 1,
+"encodings": {
+"text": {
+"lines": [
+"<span style=\"text-align:center;display:block\"><span style=\"font-family:Times New Roman;font-size:48px;line-height:1.5;text-decoration:underline\">*Transportation Dash*</span></span>"
+],
+"fields": []
+}
+}
+}
+},
+"position": {
+"x": 0,
+"y": 0,
+"width": 12,
+"height": 2
+}
+},
+{
+"widget": {
+"name": "total_trips",
+"queries": [
+{
+"name": "main_query",
+"query": {
+"datasetName": "6cf29384",
+"fields": [
+{
+"name": "measure(count)",
+"expression": "MEASURE(`count`)"
+}
+],
+"disaggregated": false
+}
+}
+],
+"spec": {
+"frame": {
+"showTitle": true,
+"title": {
+"fields": [],
+"value": "Total Trips"
+}
+},
+"version": 2,
+"widgetType": "counter",
+"encodings": {
+"value": {
+"fieldName": "measure(count)",
+"format": {
+"abbreviation": "compact",
+"decimalPlaces": {
+"places": 2,
+"type": "max"
+},
+"type": "number-plain"
+}
+}
+},
+"data": {
+"queryName": "main_query"
+}
+}
+},
+"position": {
+"x": 6,
+"y": 8,
+"width": 6,
+"height": 4
+}
+},
+{
+"widget": {
+"name": "pickups_by_day_of_week",
+"queries": [
+{
+"name": "main_query",
+"query": {
+"datasetName": "6cf29384",
+"fields": [
+{
+"name": "day_of_week",
+"expression": "`day_of_week`"
+},
+{
+"name": "measure(count)",
+"expression": "MEASURE(`count`)"
+}
+],
+"disaggregated": false
+}
+}
+],
+"spec": {
+"frame": {
+"showTitle": true,
+"title": {
+"fields": [],
+"value": "Pickups by Day of Week"
+}
+},
+"version": 3,
+"widgetType": "bar",
+"encodings": {
+"x": {
+"fieldName": "day_of_week",
+"scale": {
+"type": "categorical",
+"sort": {
+"by": "custom-order",
+"orderedValues": [
+"Sunday",
+"Monday",
+"Tuesday",
+"Wednesday",
+"Thursday",
+"Friday",
+"Saturday"
+]
+}
+}
+},
+"y": {
+"fieldName": "measure(count)",
+"scale": {
+"type": "quantitative"
+}
+}
+},
+"data": {
+"queryName": "main_query"
+}
+}
+},
+"position": {
+"x": 6,
+"y": 12,
+"width": 6,
+"height": 6
+}
+}
+],
+"pageType": "PAGE_TYPE_CANVAS",
+"layoutVersion": "GRID_V1"
+}
+],
+"uiSettings": {
+"theme": {
+"widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+},
+"applyModeEnabled": false
+}
+}

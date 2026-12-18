@@ -1,0 +1,23 @@
+{
+  "name": "Transportation_Medallion",
+  "pipeline_type": "WORKSPACE",
+  "catalog": "transportation",
+  "schema": "gold",
+  "configuration": {
+    "start_date": "2025-01-01",
+    "end_date": "2025-12-31"
+  },
+  "libraries": [
+    {
+      "glob": {
+        "include": "/Workspace/Users/<your-user>/Transportation-Medallion-Pipeline/{bronze,silver,gold}/**"
+      }
+    }
+  ],
+  "root_path": "/Workspace/Users/<your-user>/Transportation-Medallion-Pipeline",
+  "serverless": true,
+  "photon": true,
+  "channel": "CURRENT",
+  "continuous": false,
+  "development": false
+}
