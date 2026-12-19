@@ -1,5 +1,6 @@
 # 🚕 Transportation Medallion Pipeline
 
+[![SQL Lint](https://github.com/RajayJain/Transportation-Medallion-Pipeline/actions/workflows/lint.yml/badge.svg)](https://github.com/RajayJain/Transportation-Medallion-Pipeline/actions/workflows/lint.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Databricks-FF3621?logo=databricks&logoColor=white)](https://databricks.com)
 [![Spark Declarative Pipelines](https://img.shields.io/badge/Spark-Declarative%20Pipelines-E25A1C?logo=apachespark&logoColor=white)](https://docs.databricks.com/aws/en/spark/)
