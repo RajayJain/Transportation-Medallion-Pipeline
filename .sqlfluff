@@ -1,0 +1,9 @@
+[sqlfluff]
+# CI enforces SQL syntax + core structural rules.
+# Excluded style rules (formatting/intentional patterns only):
+#   LT01/LT02/LT12  whitespace, indentation, trailing newline
+#   AM04/AM05       SELECT * (intentional in per-city views), join style
+#   AL01/CP01       aliasing style, keyword capitalization
+dialect = ansi
+templater = jinja
+exclude_rules = LT01, LT02, LT12, AM04, AM05, AL01, CP01
