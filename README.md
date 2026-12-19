@@ -6,17 +6,17 @@ End-to-end transportation analytics on **Databricks**: raw intercity cab trip da
 
 ```mermaid
 flowchart LR
-    A["Raw CSVs (UC Volume)"] --> B["Bronze — raw ingestion"]
-    B --> C["Silver — clean + validate + Auto CDC"]
-    C --> D["Gold — fact_trips + per-city views"]
-    D --> E["AI/BI dashboard"]
-    J["Lakeflow Job (continuous)"] --> P["Spark Declarative Pipeline"]
-    P -.-> B
+    A[Raw CSVs in UC Volume] --> B[Bronze raw ingestion]
+    B --> C[Silver clean and validate Auto CDC]
+    C --> D[Gold fact_trips and per-city views]
+    D --> E[AI/BI dashboard]
+    J[Lakeflow Job continuous] --> P[Spark Declarative Pipeline]
+    P --> B
 ```
 
 ## Dashboard preview
 
-![Transportation Dash — AI/BI dashboard with trip KPIs, pickup trends, and hourly/daily breakdowns](images/transportation-dash.png)
+A one-page PDF snapshot of the AI/BI dashboard: 📄 [Transportation_Dash.pdf](dashboard/Transportation_Dash.pdf)
 
 ## Repository structure
 
@@ -25,8 +25,7 @@ flowchart LR
 | `bronze/` | Raw ingestion — Auto Loader (streaming) + batch CSV |
 | `silver/` | Cleaning, data-quality expectations, Auto CDC (SCD Type 1) |
 | `gold/` | `fact_trips` view + 10 per-city views |
-| `dashboard/` | AI/BI dashboard definition (`Transportation_Dash.lvdash.json`) |
-| `images/` | Dashboard screenshots shown in this README |
+| `dashboard/` | AI/BI dashboard definition (`Transportation_Dash.lvdash.json`) + PDF snapshot |
 | `pipeline/` | Spark Declarative Pipeline settings (JSON) |
 | `job/` | Lakeflow Job definition (JSON) |
 | `setup/` | Catalog & schema bootstrap notebook |
