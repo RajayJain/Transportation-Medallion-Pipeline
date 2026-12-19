@@ -16,7 +16,9 @@ flowchart LR
 
 ## Dashboard preview
 
-A one-page PDF snapshot of the AI/BI dashboard: 📄 [Transportation_Dash.pdf](dashboard/Transportation_Dash.pdf)
+![Transportation Dash — AI/BI dashboard with trip KPIs, pickup trends, and hourly/daily breakdowns](dashboard/Transportation_Dash.png)
+
+📄 Also available as a one-page PDF: [Transportation_Dash.pdf](dashboard/Transportation_Dash.pdf)
 
 ## Repository structure
 
@@ -25,7 +27,7 @@ A one-page PDF snapshot of the AI/BI dashboard: 📄 [Transportation_Dash.pdf](d
 | `bronze/` | Raw ingestion — Auto Loader (streaming) + batch CSV |
 | `silver/` | Cleaning, data-quality expectations, Auto CDC (SCD Type 1) |
 | `gold/` | `fact_trips` view + 10 per-city views |
-| `dashboard/` | AI/BI dashboard definition (`Transportation_Dash.lvdash.json`) + PDF snapshot |
+| `dashboard/` | AI/BI dashboard definition (`Transportation_Dash.lvdash.json`) + PNG and PDF snapshots |
 | `pipeline/` | Spark Declarative Pipeline settings (JSON) |
 | `job/` | Lakeflow Job definition (JSON) |
 | `setup/` | Catalog & schema bootstrap notebook |
