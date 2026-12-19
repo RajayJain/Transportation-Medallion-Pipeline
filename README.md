@@ -1,5 +1,11 @@
 # 🚕 Transportation Medallion Pipeline
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Platform](https://img.shields.io/badge/Platform-Databricks-FF3621?logo=databricks&logoColor=white)](https://databricks.com)
+[![Spark Declarative Pipelines](https://img.shields.io/badge/Spark-Declarative%20Pipelines-E25A1C?logo=apachespark&logoColor=white)](https://docs.databricks.com/aws/en/spark/)
+[![Last Commit](https://img.shields.io/github/last-commit/RajayJain/Transportation-Medallion-Pipeline)](https://github.com/RajayJain/Transportation-Medallion-Pipeline/commits/main)
+[![Repo Stars](https://img.shields.io/github/stars/RajayJain/Transportation-Medallion-Pipeline?style=social)](https://github.com/RajayJain/Transportation-Medallion-Pipeline/stargazers)
+
 End-to-end transportation analytics on **Databricks**: raw intercity cab trip data (**GoodCabs**) is streamed through a **Bronze → Silver → Gold medallion architecture** with **Spark Declarative Pipelines**, orchestrated by a continuous **Lakeflow Job**, and visualized in an **AI/BI dashboard**.
 
 ## Architecture
